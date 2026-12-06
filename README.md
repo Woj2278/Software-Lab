@@ -1,2 +1,33 @@
-# Software-Lab
-소프트웨어랩 term project 제출물에 필요한 repository입니다
+# EE370 CMP 평균 제거율 예측
+
+PHM 2016 센서 기록으로 웨이퍼·Stage별 평균 재료 제거율(MRR)을 예측한다. 같은 내부 시험 403건에서 학습 데이터의 Stage별 중앙값을 적용했을 때 MAE는 30.40이었다. 검증에서 고른 규칙인 A의 Huber 회귀와 B의 중앙값을 적용하면 22.30으로 감소했다.
+
+## 파일과 Colab 실행
+
+- `src/01_데이터와_기준선.ipynb`는 전처리, 데이터 분할과 중앙값 기준을 확인한다.
+- `src/02_NumPy_선형회귀.ipynb`와 `src/03_센서정보_비교.ipynb`는 회귀 학습 및 입력 변수를 비교한다.
+- `src/04_학습방법과_모델선택.ipynb`는 학습 방법을 비교하고 검증 자료에서 모델을 선택한다.
+- `src/CMP_최종본.ipynb`는 1~5단계를 순서대로 실행해 `CMP_ML_results.zip`을 만든다.
+
+최종본을 Colab에 열고 CPU에 연결한다. e-Campus 제출 ZIP의 `data/cmp_course_inputs.zip`과 `data/week1_19ch_results.zip`을 Colab의 `/content`에 그대로 올린 뒤 **런타임 → 모두 실행**을 누른다. 첫 ZIP에는 센서·실측값과 분할표가 있고, 둘째에는 1주차 19채널 모델의 검증 예측과 학습 기록이 있다.
+
+로컬 검증 환경은 Windows 11 CPU, Python 3.12.16, NumPy 2.3.5, pandas 3.0.1, Matplotlib 3.11.2다. 집계값은 [검증 지표](results/step4/metrics.csv)와 [시험 지표](results/step5/metrics.csv)에 있다. [Stage별 시험 그래프](results/step5/test_stage_mae.png)와 [실측·예측 비교](results/step5/test_scatter.png)도 함께 볼 수 있다.
+
+## 강의와 출처
+
+- EE370 4강의 행렬·최소제곱, 7강의 다중선형회귀·경사하강법, 8강의 순전파·역전파 학습 순서를 적용했다.
+- 공개 데이터의 문제 정의는 [PHM Society 공식 안내](https://phmsociety.org/wp-content/uploads/2016/05/PHM16DataChallengeCFP.pdf) 2~5쪽을 참고했다. 실행에 사용한 센서 CSV 185개와 실측 CSV는 [보존본 고정 커밋](https://github.com/akangel0307/PHM-Data-Challenge/tree/00d443e3f57379e3ad3d12c15a0738282b8210e5)에서 확보했다. 과제에 맞춰 이 대회의 학습 자료를 웨이퍼 단위로 다시 나눴다.
+- [Huber 손실의 근거](https://doi.org/10.1214/aoms/1177703732)와 [웨이퍼 단위 복원추출의 근거](https://doi.org/10.1214/aos/1176344552)를 참고했다.
+- CMP 제거율 예측과 데이터 구성의 선행연구는 [Li 외, 2019](https://doi.org/10.1115/1.4042051)다.
+
+## AI 활용 내역
+
+제가 제시한 주제는 CMP의 평균 제거율 예측이고, Stage A와 B에서 센서를 추가하면 오차가 얼마나 달라지는지 비교하고자 했습니다. 이 질문을 가지고 **OpenAI Codex**에 할 일과 확인할 결과를 다섯 단계로 나눠 달라고 요청했습니다. PHM 데이터의 원출처와 실제로 받을 수 있는 보존본을 찾는 데도 사용했습니다.
+
+코드는 전처리의 뼈대를 잡고, 선형회귀와 모델 비교 초안을 만들고, 실행 오류를 고치는 데 도움을 받았습니다. 제가 수업에서 설명하고 싶은 흐름에 맞춰 셀을 나누고 변수명과 주석을 풀어 써 달라고 여러 번 요청했습니다. 예측 한 건을 계산하는 예시와 단계별 비교 그림도 그 과정에서 보완했습니다.
+
+계획서에는 제가 정한 주제·목표·실험 범위를 담았습니다. 발표에서 다룰 순서와 강조할 결과도 제가 제시했습니다. 계획서와 발표 대본은 이 내용을 바탕으로 Codex를 사용해 초안과 문장을 정리했고, 발표 PPT는 대본 흐름에 맞춰 Codex로 슬라이드와 그림을 구성했습니다. README 작성에도 Codex를 사용했습니다.
+
+### 실행 확인
+
+제가 공유한 2주차 실행 결과 ZIP의 검증 예측 388건과 오차를 같은 실험의 로컬 재현 결과와 비교했습니다. 최종 제출 준비본은 Codex로 단계별 4개와 최종본을 PC에서 실행한 기록을 확인하고, 최종본을 동봉 입력 ZIP 두 개로 다시 실행해 그림과 CSV를 대조했습니다. MAE와 RMSE는 건별 예측값으로 다시 계산했습니다. 최종 Colab 재실행은 제출 전에 확인합니다. [실행 결과표](results/step5/metrics.csv)
